@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Ask a question or share an idea (Discussions)
+    url: https://github.com/orgs/gaiin-platform/discussions
+    about: Questions, ideas, and show-and-tell belong in the organization Discussions. Please use Issues only for bugs and concrete, actionable requests.
+  - name: Where to post what
+    url: https://github.com/orgs/gaiin-platform/discussions/41
+    about: A short guide to Discussions vs. Issues, and which repository to file an issue in.
