@@ -361,7 +361,7 @@ For the legacy documentation, check [here.](../docs/Legacy%20Documentation)
 - Throughout the deployment process, ensure that you are in the correct directories when executing commands.
 - Always verify the output of each command to ensure that there are no errors before proceeding to the next step.
 - It is recommended to document the values of important variables and outputs for future reference and troubleshooting.
-- If you have any questions or encounter issues during the deployment process, please email amplify@vanderbilt.edu for assistance.
+- If you have any questions or encounter issues during the deployment process, ask in the [org Discussions](https://github.com/orgs/gaiin-platform/discussions), or open an issue in the relevant repository (see [where to post what](https://github.com/orgs/gaiin-platform/discussions/41)).
 
 Copyright (c) 2024-2025 Vanderbilt University  
 Authors: Jules White, Allen Karns, Karely Rodriguez, Max Moundas
