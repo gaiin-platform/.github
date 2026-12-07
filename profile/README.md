@@ -1,18 +1,32 @@
 # Amplify
 
-> ## :warning: v0.9.0 Breaking Change Notice
+> ## :new: Latest release: v0.9.5 (New UI)
 >
-> **Version 0.9.0 introduces breaking changes.** All shared environment variables have been migrated to **AWS Parameter Store**, and the `amplify-lambda-basic-ops` service has been eliminated.
+> The latest release of both the [frontend](https://github.com/gaiin-platform/amplify-genai-frontend/releases/latest) and the [backend](https://github.com/gaiin-platform/amplify-genai-backend/releases/latest) is **v0.9.5**, which introduces the **New UI**. The New UI ships switched off: an administrator turns it on with a feature flag, and the Classic UI remains available.
 >
-> - **Existing deployments** upgrading from v0.8.x **must** run `populate_parameter_store.py` before deploying.
-> - **If you have the `amplify-lambda-basic-ops` service**, you must handle the `/user-data` endpoint migration before deploying `amplify-lambda`. See the [Migration Guide](https://github.com/gaiin-platform/amplify-genai-backend/blob/main/scripts/MIGRATION_README.md) for detailed steps.
-> - The backend and frontend must be deployed together — deploy the backend first, then the frontend.
-> - See the [Migration Guide](https://github.com/gaiin-platform/amplify-genai-backend/blob/main/scripts/MIGRATION_README.md) for all required steps.
-> - [Backend v0.9.0 Release Notes](https://github.com/gaiin-platform/amplify-genai-backend/releases/tag/v0.9.0) | [Frontend v0.9.0 Release Notes](https://github.com/gaiin-platform/amplify-genai-frontend/releases/tag/v0.9.0)
+> - **Deploy the backend before the frontend.**
+> - **Read the release notes before upgrading:** [backend v0.9.5 notes](https://github.com/gaiin-platform/amplify-genai-backend/blob/main/RELEASE_NOTES_NEW_UI.md) and [frontend v0.9.5 notes](https://github.com/gaiin-platform/amplify-genai-frontend/blob/main/RELEASE_NOTES_NEW_UI.md). They cover the switch to `osls` (run `npm install` at the backend repo root and use `npx sls`), the new admin settings and feature flags, and the new document (RAG) pipeline, which needs Amazon Bedrock access to the Nova multimodal embedding model and Amazon Textract.
+> - **Upgrading from v0.8.x or earlier?** v0.9.0 moved shared configuration to AWS Parameter Store. Read the [Migration Guide](https://github.com/gaiin-platform/amplify-genai-backend/blob/main/scripts/MIGRATION_README.md) before deploying.
 
 ## Overview of Amplify
 
 Amplify is Vanderbilt University's open-source enterprise platform for generative AI, designed to empower organizations with the ability to innovate across disciplines. By offering a flexible and cost-efficient chat-based interface, Amplify allows users to experiment with and deploy generative AI solutions tailored to their specific needs. Its architecture supports vendor independence, ensuring that users can select and switch between a variety of AI models, such as those from OpenAI and Anthropic, without being locked into a single provider.
+
+## Get Help, Report Issues, and Contribute
+
+Everything below is public. **Questions and ideas go to the organization Discussions; bugs and concrete requests go to Issues in the repository the problem lives in.**
+
+| I want to... | Go to |
+|---|---|
+| Learn where to post what | [Start here](https://github.com/orgs/gaiin-platform/discussions/41) |
+| Ask a question, share an idea, or show what I built | [Discussions](https://github.com/orgs/gaiin-platform/discussions) (Q&A, Ideas, Show and tell) |
+| Report a bug or request a change to the web UI | [Frontend issues](https://github.com/gaiin-platform/amplify-genai-frontend/issues) |
+| Report a bug or request a change to APIs, models, or integrations | [Backend issues](https://github.com/gaiin-platform/amplify-genai-backend/issues) |
+| Report a problem with deployment or infrastructure (Terraform) | [IaC issues](https://github.com/gaiin-platform/amplify-genai-iac/issues) |
+| Contribute code or documentation | [Contributing guide](https://github.com/gaiin-platform/.github/blob/main/CONTRIBUTING.md) |
+| Get help | [Support](https://github.com/gaiin-platform/.github/blob/main/SUPPORT.md) |
+| Report a security vulnerability (privately) | [Security policy](https://github.com/gaiin-platform/.github/blob/main/SECURITY.md) |
+| Read our community expectations | [Code of Conduct](https://github.com/gaiin-platform/.github/blob/main/CODE_OF_CONDUCT.md) |
 
 ## Key Use Cases
 
@@ -67,23 +81,24 @@ To deploy and operate Amplify, the following system prerequisites are recommende
 * **Hardware/Software Requirements**:
   * AWS account with appropriate IAM permissions
   * Terraform installed and configured
-  * Python 3.11, pip, and the Serverless Framework (version 3.38.0)
+  * Python 3.11, pip, and Node.js with npm (the backend installs its own Serverless Framework fork, `osls`, locally; run it with `npx sls`)
   * Docker installed and configured
   * Domain hosted in Amazon Route 53
   
 * **Integration Requirements**:
-  * Mixpanel account for analytics
   * Model access enabled in the AWS Bedrock console for chosen Bedrock-hosted models
+  * For the document (RAG) pipeline introduced in v0.9.5: Bedrock access to the Amazon Nova multimodal embedding model (`amazon.nova-2-multimodal-embeddings-v1:0`, offered in us-east-1) and Amazon Textract in your stack's region
+  * Optional: a Mixpanel account, if you want usage analytics
 
 ---
 # How To Use Amplify
 
-* [Using The Chat Interface](../docs/chat-interface.md)
-* [Conversations View](../docs/conversation-view.md)
-* [Sharing View](../docs/sharing-view.md)
+* [Using The Chat Interface](https://github.com/gaiin-platform/.github/blob/main/docs/Legacy%20Documentation/chat-interface.md)
+* [Conversations View](https://github.com/gaiin-platform/.github/blob/main/docs/Legacy%20Documentation/conversation-view.md)
+* [Sharing View](https://github.com/gaiin-platform/.github/blob/main/docs/Legacy%20Documentation/sharing-view.md)
 * Workspace View [Deprecated]
-* [Assistants, Templates, and Instructions](../docs/assistants-templates-instructions.md)
-* [How To Share in Amplify](../docs//sharing.md)
+* [Assistants, Templates, and Instructions](https://github.com/gaiin-platform/.github/blob/main/docs/Legacy%20Documentation/assistants-templates-instructions.md)
+* [How To Share in Amplify](https://github.com/gaiin-platform/.github/blob/main/docs/Legacy%20Documentation/sharing.md)
 
 ---
 
@@ -185,7 +200,7 @@ These are the deployment instructions to deploy Amplify-GenAI in your own AWS en
 
 ### 4. Backend Package Installation
 
-- Install the necessary Serverless plugins by running the following commands in the `amplify-genai-backend` directory:
+- Install the necessary Serverless plugins by running the following commands in the `amplify-genai-backend` directory. If you previously installed the upstream `serverless` package globally, remove it so it does not shadow the local `osls` copy:
 
   ```sh
   npm install 
@@ -223,7 +238,7 @@ Before deploying any backend services, you must populate AWS Parameter Store wit
 - Deploy all backend lambdas by running the following commands:
 
   ```sh
-  serverless deploy --stage <env>
+  npx sls deploy --stage <env>
   ```
 
 - If an individual service fails to deploy, and you cannot resolve the issue through the Serverless Framework, you may need to manually delete the associated CloudFormation stack from the AWS console before retrying the deployment.
@@ -231,10 +246,12 @@ Before deploying any backend services, you must populate AWS Parameter Store wit
 - To deploy an individual service, execute:
 
   ```sh
-  serverless <service-name>:deploy --stage <env>
+  npx sls <service-name>:deploy --stage <env>
   ```
 
 - where `service-name` is the specific service key as defined in `serverless-compose.yml`.
+
+- If you deploy services individually, deploy `amplify-lambda` to completion before `embedding`: `embedding` reads a Parameter Store value that `amplify-lambda` creates during its deploy.
 
 ### 5c. Deploy Optional Standalone Services
 
@@ -245,25 +262,25 @@ The following services are **not included** in `serverless-compose.yml` because 
 - **Office 365 Integration** (`amplify-lambda-assistants-api-office365/`) — Required if using Office 365 integration.
 - **Google Integration** (`amplify-lambda-assistants-api-google/`) — Required if using Google Workspace integration.
 
-To deploy each standalone service:
+To deploy each standalone service (these directories have no `package.json` of their own; if `npx sls` cannot find the local `sls`, run `../node_modules/.bin/sls deploy --stage <env>` instead):
 
   ```sh
   cd amplify-agent-loop-lambda
-  serverless deploy --stage <env>
+  npx sls deploy --stage <env>
   cd ..
 
   cd amplify-lambda-assistants-api
-  serverless deploy --stage <env>
+  npx sls deploy --stage <env>
   cd ..
 
   # Deploy if using Office 365 integration
   cd amplify-lambda-assistants-api-office365
-  serverless deploy --stage <env>
+  npx sls deploy --stage <env>
   cd ..
 
   # Deploy if using Google Workspace integration
   cd amplify-lambda-assistants-api-google
-  serverless deploy --stage <env>
+  npx sls deploy --stage <env>
   cd ..
   ```
 
