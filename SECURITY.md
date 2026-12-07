@@ -7,7 +7,7 @@ This policy covers all Amplify GenAI repositories in the `gaiin-platform` organi
 If you discover a vulnerability in the code, its dependencies, or any other component of an Amplify repository:
 
 1. **Do not disclose it publicly.** Please don't open a public issue, discussion, or pull request, or post about it elsewhere. Public disclosure puts everyone running Amplify at risk.
-2. **Report it privately** by emailing **amplify@vanderbilt.edu** with the subject line `Security: <repository name>`. If the repository's **Security** tab shows a "Report a vulnerability" button, you may use that instead. Include:
+2. **Report it privately using GitHub's private vulnerability reporting.** Open the affected repository's **Security** tab and click **Report a vulnerability** (direct links: [frontend](https://github.com/gaiin-platform/amplify-genai-frontend/security/advisories/new), [backend](https://github.com/gaiin-platform/amplify-genai-backend/security/advisories/new), [iac](https://github.com/gaiin-platform/amplify-genai-iac/security/advisories/new)). Only the maintainers can see your report. Include:
    - The affected repository, component, and version or commit
    - Steps to reproduce the issue
    - The potential impact
@@ -20,7 +20,7 @@ If you discover a vulnerability in the code, its dependencies, or any other comp
 If you find an API key, password, token, or other secret in a repository, in its history, or in a pull request:
 
 1. Don't use it or share it.
-2. Email **amplify@vanderbilt.edu** privately with where you found it and any known risk.
+2. Report it privately through the repository's **Security** tab → **Report a vulnerability** (see above), with where you found it and any known risk.
 3. Wait for further instructions. The owner of the secret must rotate it; removing it from the repository is not enough.
 
 ## Responsible disclosure
