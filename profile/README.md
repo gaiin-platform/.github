@@ -1,11 +1,12 @@
 # Amplify
 
-> ## :new: Latest release: v0.9.5 (New UI)
+> ## :new: Latest release: v0.9.5.1 (bug fixes and quality of life)
 >
-> The latest release of both the [frontend](https://github.com/gaiin-platform/amplify-genai-frontend/releases/latest) and the [backend](https://github.com/gaiin-platform/amplify-genai-backend/releases/latest) is **v0.9.5**, which introduces the **New UI**. The New UI ships switched off: an administrator turns it on with a feature flag, and the Classic UI remains available.
+> The latest release of both the [frontend](https://github.com/gaiin-platform/amplify-genai-frontend/releases/latest) and the [backend](https://github.com/gaiin-platform/amplify-genai-backend/releases/latest) is **v0.9.5.1**. It is a maintenance release on top of v0.9.5 (the **New UI** release) with bug fixes, quality-of-life improvements, more reliable model and Outlook connections, and security and dependency updates. No new feature flag is required.
 >
 > - **Deploy the backend before the frontend.**
-> - **Read the release notes before upgrading:** [backend v0.9.5 notes](https://github.com/gaiin-platform/amplify-genai-backend/blob/main/RELEASE_NOTES_NEW_UI.md) and [frontend v0.9.5 notes](https://github.com/gaiin-platform/amplify-genai-frontend/blob/main/RELEASE_NOTES_NEW_UI.md). They cover the switch to `osls` (run `npm install` at the backend repo root and use `npx sls`), the new admin settings and feature flags, and the new document (RAG) pipeline, which needs Amazon Bedrock access to the Nova multimodal embedding model and Amazon Textract.
+> - **Read the release notes before upgrading:** [backend v0.9.5.1 notes](https://github.com/gaiin-platform/amplify-genai-backend/blob/main/RELEASE_NOTES_v0.9.5.1.md) and [frontend v0.9.5.1 notes](https://github.com/gaiin-platform/amplify-genai-frontend/blob/main/RELEASE_NOTES_v0.9.5.1.md). They cover the move of three backend stacks to Python 3.12, the breaking change to Outlook attachment downloads (now presigned URLs), ordinary-chat routing now defaulting to on, and the new Alpine standalone frontend image (no change to local development, container count or ports).
+> - **Upgrading from v0.9.4 or earlier?** Read the v0.9.5 notes first ([backend](https://github.com/gaiin-platform/amplify-genai-backend/blob/main/RELEASE_NOTES_NEW_UI.md), [frontend](https://github.com/gaiin-platform/amplify-genai-frontend/blob/main/RELEASE_NOTES_NEW_UI.md)). v0.9.5 introduced the New UI, which ships switched off (an administrator turns it on with a feature flag, and the Classic UI remains available), the switch to `osls` (`npm install`, then `npx sls`), and the new document (RAG) pipeline, which needs Amazon Bedrock access to the Nova multimodal embedding model and Amazon Textract.
 > - **Upgrading from v0.8.x or earlier?** v0.9.0 moved shared configuration to AWS Parameter Store. Read the [Migration Guide](https://github.com/gaiin-platform/amplify-genai-backend/blob/main/scripts/MIGRATION_README.md) before deploying.
 
 ## Overview of Amplify
